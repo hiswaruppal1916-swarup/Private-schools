@@ -55,16 +55,25 @@ export const ContactSection: React.FC = () => {
                       Phone &amp; WhatsApp
                     </p>
                     <p className="mt-1 text-sm text-charcoal">
-                      {siteContent.phone || (
+                      {siteContent.phone ? (
+                        <a
+                          href={`tel:${siteContent.phone.replace(/[^\d+]/g, '')}`}
+                          className="font-medium text-forest-deep underline-offset-4 hover:text-gold-dark hover:underline"
+                        >
+                          {siteContent.phone}
+                        </a>
+                      ) : (
                         <span className="italic text-charcoal-muted">To be added in Admin Dashboard</span>
                       )}
                     </p>
                     {whatsappDigits.length >= 10 && (
                       <a
-                        href={`https://wa.me/${whatsappDigits}`}
+                        href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+                          `Hello ${siteContent.schoolName}, I would like to enquire about admission.`
+                        )}`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-forest hover:text-gold-dark"
+                        className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#15803d] hover:text-gold-dark"
                       >
                         <MessageCircle className="h-3.5 w-3.5" />
                         Chat on WhatsApp
@@ -102,19 +111,44 @@ export const ContactSection: React.FC = () => {
                 </div>
               </div>
 
-              {directionsUrl ? (
-                <a
-                  href={directionsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2.5 rounded-sm bg-forest px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-forest-light"
-                >
-                  <Navigation className="h-4 w-4" />
-                  Get Directions
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              ) : (
-                <p className="mt-8 rounded-sm border border-sage-border bg-white px-4 py-3 text-xs text-charcoal-muted">
+              <div className="mt-8 flex flex-wrap gap-3">
+                {directionsUrl && (
+                  <a
+                    href={directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-sm bg-forest px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-ivory transition-colors hover:bg-forest-light"
+                  >
+                    <Navigation className="h-4 w-4" />
+                    Get Directions
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+                {siteContent.phone && (
+                  <a
+                    href={`tel:${siteContent.phone.replace(/[^\d+]/g, '')}`}
+                    className="inline-flex items-center gap-2 rounded-sm border border-forest/30 bg-white px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-forest transition-colors hover:bg-sage"
+                  >
+                    <Phone className="h-4 w-4" />
+                    Call Now
+                  </a>
+                )}
+                {whatsappDigits.length >= 10 && (
+                  <a
+                    href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+                      `Hello ${siteContent.schoolName}, I would like to enquire about admission.`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-sm bg-[#25D366] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#1FB859]"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                    WhatsApp
+                  </a>
+                )}
+              </div>
+              {!directionsUrl && (
+                <p className="mt-6 rounded-sm border border-sage-border bg-white px-4 py-3 text-xs text-charcoal-muted">
                   Add the verified Google Maps directions URL in the Admin Dashboard to enable the
                   &ldquo;Get Directions&rdquo; button.
                 </p>

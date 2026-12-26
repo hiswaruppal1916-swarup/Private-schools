@@ -10,7 +10,7 @@ import type {
   VerifiedReview,
 } from '../types/school';
 
-const STORAGE_KEY = 'vidyabharati_school_state_v1';
+const STORAGE_KEY = 'vidyabharati_school_state_v2';
 const DEMO_ADMIN_SESSION_KEY = 'vidyabharati_admin_demo_session_v1';
 
 export function loadLocalState(): SchoolDatabaseState {

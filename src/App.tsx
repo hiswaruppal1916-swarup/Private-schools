@@ -3,6 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-route
 import { SchoolProvider } from './context/SchoolContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { FloatingContactActions } from './components/FloatingContactActions';
 import { HomePage } from './pages/HomePage';
 import { AdminDashboard } from './pages/AdminDashboard';
 
@@ -21,6 +22,7 @@ function AppShell() {
         </Routes>
       </div>
       {!isAdminRoute && <Footer />}
+      {!isAdminRoute && <FloatingContactActions />}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Lock, MessageCircle, Send } from 'lucide-react';
+import { CheckCircle2, Lock, MessageCircle, Phone, Send } from 'lucide-react';
 import { useSchool } from '../../context/SchoolContext';
 import { EditorialReveal, SectionEyebrow } from '../MotionPrimitives';
 
@@ -117,18 +117,31 @@ export const AdmissionSection: React.FC = () => {
                 </p>
               </div>
 
-              {whatsappDigits.length >= 10 && (
-                <a
-                  href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
-                    'Hello Vidyabharati Abashik School, I would like to enquire about admission.'
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-7 inline-flex items-center gap-2.5 rounded-sm border border-gold/50 bg-gold/10 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold-light transition-colors hover:bg-gold hover:text-forest-deep"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  Enquire on WhatsApp
-                </a>
+              {(whatsappDigits.length >= 10 || siteContent.phone) && (
+                <div className="mt-7 flex flex-wrap gap-3">
+                  {whatsappDigits.length >= 10 && (
+                    <a
+                      href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+                        'Hello Vidyabharati Abashik School, I would like to enquire about admission.'
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-sm bg-[#25D366] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#1FB859]"
+                    >
+                      <MessageCircle className="h-4 w-4" />
+                      WhatsApp Us
+                    </a>
+                  )}
+                  {siteContent.phone && (
+                    <a
+                      href={`tel:${siteContent.phone.replace(/[^\d+]/g, '')}`}
+                      className="inline-flex items-center gap-2 rounded-sm border border-gold/50 bg-gold/10 px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold-light transition-colors hover:bg-gold hover:text-forest-deep"
+                    >
+                      <Phone className="h-4 w-4" />
+                      Call {siteContent.phone}
+                    </a>
+                  )}
+                </div>
               )}
             </EditorialReveal>
           </div>

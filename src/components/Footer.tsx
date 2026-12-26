@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Lock, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Lock, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useSchool } from '../context/SchoolContext';
 import { SchoolCrest } from './SchoolCrest';
@@ -95,8 +95,26 @@ export const Footer: React.FC = () => {
                 {siteContent.phone && (
                   <div className="flex items-center gap-3">
                     <Phone className="h-4 w-4 shrink-0 text-gold" />
-                    <a href={`tel:${siteContent.phone}`} className="hover:text-gold-light">
+                    <a
+                      href={`tel:${siteContent.phone.replace(/[^\d+]/g, '')}`}
+                      className="hover:text-gold-light"
+                    >
                       {siteContent.phone}
+                    </a>
+                  </div>
+                )}
+                {siteContent.whatsapp && siteContent.whatsapp.replace(/\D/g, '').length >= 10 && (
+                  <div className="flex items-center gap-3">
+                    <MessageCircle className="h-4 w-4 shrink-0 text-[#4ADE80]" />
+                    <a
+                      href={`https://wa.me/${siteContent.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(
+                        `Hello ${siteContent.schoolName}, I would like to enquire about admission.`
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-gold-light"
+                    >
+                      WhatsApp: {siteContent.whatsapp}
                     </a>
                   </div>
                 )}
