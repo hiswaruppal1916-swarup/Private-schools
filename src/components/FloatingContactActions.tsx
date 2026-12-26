@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { useSchool } from '../context/SchoolContext';
 import { LUXURY_EASE } from './MotionPrimitives';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const FloatingContactActions: React.FC = () => {
   const { state } = useSchool();
@@ -41,7 +42,7 @@ export const FloatingContactActions: React.FC = () => {
           <span className="pointer-events-none absolute right-14 hidden whitespace-nowrap rounded-sm border border-gold/30 bg-forest-deep/95 px-3 py-1.5 text-[11px] font-medium tracking-wide text-ivory opacity-0 shadow-soft backdrop-blur-md transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 md:block">
             WhatsApp Us
           </span>
-          <MessageCircle className="h-5 w-5 sm:h-[22px] sm:w-[22px]" fill="currentColor" strokeWidth={1.6} />
+          <WhatsAppIcon className="h-6 w-6 sm:h-[26px] sm:w-[26px]" />
         </a>
       )}
 

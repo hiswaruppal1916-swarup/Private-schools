@@ -1,7 +1,8 @@
 import React from 'react';
-import { Clock, ExternalLink, Mail, MapPin, MessageCircle, Navigation, Phone } from 'lucide-react';
+import { Clock, ExternalLink, Mail, MapPin, Navigation, Phone } from 'lucide-react';
 import { useSchool } from '../../context/SchoolContext';
 import { EditorialReveal, SectionEyebrow } from '../MotionPrimitives';
+import { WhatsAppIcon } from '../WhatsAppIcon';
 
 export const ContactSection: React.FC = () => {
   const { state } = useSchool();
@@ -75,7 +76,7 @@ export const ContactSection: React.FC = () => {
                         rel="noopener noreferrer"
                         className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-[#15803d] hover:text-gold-dark"
                       >
-                        <MessageCircle className="h-3.5 w-3.5" />
+                        <WhatsAppIcon className="h-3.5 w-3.5" />
                         Chat on WhatsApp
                       </a>
                     )}
@@ -142,7 +143,7 @@ export const ContactSection: React.FC = () => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-sm bg-[#25D366] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#1FB859]"
                   >
-                    <MessageCircle className="h-4 w-4" />
+                    <WhatsAppIcon className="h-4 w-4" />
                     WhatsApp
                   </a>
                 )}

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Lock, MessageCircle, Phone, Send } from 'lucide-react';
+import { CheckCircle2, Lock, Phone, Send } from 'lucide-react';
 import { useSchool } from '../../context/SchoolContext';
 import { EditorialReveal, SectionEyebrow } from '../MotionPrimitives';
+import { WhatsAppIcon } from '../WhatsAppIcon';
 
 const CLASSES = [
   'Class I',
@@ -128,7 +129,7 @@ export const AdmissionSection: React.FC = () => {
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-sm bg-[#25D366] px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#1FB859]"
                     >
-                      <MessageCircle className="h-4 w-4" />
+                      <WhatsAppIcon className="h-4 w-4" />
                       WhatsApp Us
                     </a>
                   )}
